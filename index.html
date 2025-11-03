@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>E-Shop | Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash top-flash">{{ messages[0] }}</div>
+    {% endif %}
+  {% endwith %}
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">E-Shop</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('products') }}">Products</a></li>
+        <li><a href="{{ url_for('cart') }}">Cart{% if session.get('cart') %} ({{ session['cart'] | length }}){% endif %}</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Shop Smarter. Live Better.</h1>
+      <p>Discover top deals &amp; new arrivals — just for you.</p>
+      <a href="{{ url_for('products') }}" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Fast Delivery</h3>
+      <p>Get your orders delivered quickly and safely.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Secure Payments</h3>
+      <p>Safe &amp; secure checkout for all orders.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Easy Returns</h3>
+      <p>Hassle-free returns within 7 days.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 E-Shop. All rights reserved.</p>
+  </footer>
+</body>
+</html>

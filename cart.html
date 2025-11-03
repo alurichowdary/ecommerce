@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Cart - E-Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">E-Shop</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('products') }}">Products</a></li>
+        <li><a href="{{ url_for('cart') }}">
+          Cart{% if session.get('cart') %} ({{ session['cart'] | length }}){% endif %}
+        </a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cart">
+    <h2>Your Shopping Cart</h2>
+
+    {% if cart %}
+      <table class="cart-table">
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+        {% for item in cart %}
+        <tr>
+          <td>
+            <img src="{{ url_for('static', filename=item.image.replace('static/', '')) }}"
+                 alt="{{ item.name }}"
+                 width="80"
+                 height="80"
+                 style="border-radius:8px;">
+          </td>
+          <td>{{ item.name }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('update_qty') }}" style="display:inline-block;">
+              <input type="hidden" name="product_id" value="{{ item.id }}">
+              <input class="qty-input" type="number" name="qty" value="{{ item.qty }}" min="1" style="width:60px;">
+              <button type="submit" class="small-btn">Update</button>
+            </form>
+          </td>
+          <td>₹{{ '%.2f'|format(item.price * item.qty) }}</td>
+          <td>
+            <a href="{{ url_for('remove_from_cart', product_id=item.id) }}">
+              <button class="remove-btn">Remove</button>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <h3 class="cart-total">Total: ₹{{ '%.2f'|format(total) }}</h3>
+      <a href="{{ url_for('checkout') }}"><button class="checkout-btn">Proceed to Checkout</button></a>
+
+    {% else %}
+      <p>Your cart is empty.</p>
+      <a href="{{ url_for('products') }}" class="btn">Go to Products</a>
+    {% endif %}
+  </section>
+</body>
+</html>
